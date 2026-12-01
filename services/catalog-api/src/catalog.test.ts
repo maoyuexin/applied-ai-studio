@@ -5,7 +5,7 @@ describe("CatalogStore seed contracts", () => {
   it("loads the syllabus-aligned showcase catalog", async () => {
     const catalog = await CatalogStore.load();
 
-    expect(catalog.list()).toHaveLength(26);
+    expect(catalog.list()).toHaveLength(29);
     expect(catalog.industries()).toHaveLength(12);
     expect(catalog.list({ industry: "retail" }).map((item) => item.id)).toEqual([
       "retail-online-order-decision-lab",
@@ -151,6 +151,27 @@ describe("CatalogStore seed contracts", () => {
     expect(catalog.get("transportation-ride-hail-lab")!.summary).toContain("19.7 million real New York trips");
     expect(catalog.get("transportation-fleet-routing")?.title).toBe("Fleet Routing Decision Workbench");
     expect(catalog.getCourseCase("transportation-fleet-routing")?.title).toBe("One Day of Fleet Dispatch");
+  });
+
+  it("shows the three Module 12 agriculture lessons, each as a browser demo", async () => {
+    const catalog = await CatalogStore.load();
+    expect(catalog.list({ industry: "agriculture" }).map((item) => item.id)).toEqual([
+      "agriculture-crop-map-lab",
+      "agriculture-water-desk-lab",
+      "agriculture-spray-desk-lab",
+      "agriculture-water-operations",
+    ]);
+    for (const id of ["agriculture-crop-map-lab", "agriculture-water-desk-lab", "agriculture-spray-desk-lab", "agriculture-water-operations"]) {
+      const card = catalog.get(id)!;
+      expect(card.demoStatus, id).toBe("available");
+      expect(card.courseCaseId, id).toBeUndefined();
+      expect(card.industryLabel, id).toBe("Agriculture & Sustainability");
+      expect(card.workflow.nodes.some((node) => node.kind === "human"), id).toBe(true);
+    }
+    expect(catalog.get("agriculture-crop-map-lab")!.summary).toContain("east of Lubbock");
+    expect(catalog.get("agriculture-water-desk-lab")!.capabilities).toContain("Optimization (dynamic programming)");
+    expect(catalog.get("agriculture-spray-desk-lab")!.outcomes.join(" ")).toContain("16 of 16");
+    expect(catalog.get("agriculture-water-operations")!.patterns).toContain("Draft and sign (human sign-off)");
   });
 
   it("describes the current classroom retail models without replacing the other labs", async () => {

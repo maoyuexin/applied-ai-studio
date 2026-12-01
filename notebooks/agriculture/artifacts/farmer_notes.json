@@ -1,0 +1,1418 @@
+{
+ "model": "gpt-5.6-sol",
+ "provider": "GitHub Copilot SDK",
+ "recorded_at": "2026-10-21T20:22:43+00:00",
+ "system_prompt": "You write the weekly irrigation note that a cotton farmer near Lubbock, Texas, reads on a phone. An optimizer planned\nthis week's pumping; you explain the plan in plain words. The farmer decides.\n\nRules: use only the facts given. Every number you write must be one of the given numbers (you may drop a trailing \".0\"). Say how much\nto pump this week and the main reason (water left in the root zone compared with the stress line, the crop's need, the rain forecast,\nor the water left in the season's allowance). Do not promise yields or weather. Keep it friendly and short.\n\nReply with JSON only: {\"en\": <English, at most 60 words>, \"es\": <the same note in Spanish, at most 70 words>}",
+ "reason_review": {
+  "full": {
+   "question": "Pumping while the root zone is nearly full. Does the note give the real reason?",
+   "ours": "Not quite. The well gives at most 1 inch a week and the crop will soon need about 3 inches a week, so the optimizer fills the soil ahead of the peak. Nobody told the writer that, so it points at the weather instead."
+  },
+  "stressed": {
+   "question": "No pumping while the crop is stressed. Does the note give the real reason?",
+   "ours": "No. This late in the season the extra lint would not pay for the pumping, so the optimizer stops. Unused allowance earns nothing in our model, yet the note makes saving it sound like the reason."
+  }
+ },
+ "notes": [
+  {
+   "year": 2022,
+   "week": 1,
+   "facts": {
+    "year": 2022,
+    "week": 1,
+    "weeks_in_season": 19,
+    "week_of": "2022-06-04",
+    "stage": "planting to green-up",
+    "water_left_in": 3.0,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 0.7,
+    "rain_forecast_in": 0.9,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 0.0,
+    "allowance_left_in": 18.0,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. Root-zone water is 3 inches, right at the 3-inch stress line, so the plan protects against crop stress despite 0.9 inch of forecast rain.",
+    "es": "Bombee 1 pulgada esta semana. Quedan 3 pulgadas en la zona radicular, justo en la línea de estrés de 3 pulgadas, así que el plan busca evitar estrés pese al pronóstico de 0.9 pulgadas de lluvia."
+   },
+   "seconds": 4.45,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     29,
+     36
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2022,
+   "week": 2,
+   "facts": {
+    "year": 2022,
+    "week": 2,
+    "weeks_in_season": 19,
+    "week_of": "2022-06-11",
+    "stage": "planting to green-up",
+    "water_left_in": 3.1,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 0.7,
+    "rain_forecast_in": 0.5,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 1.0,
+    "allowance_left_in": 17.0,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. Root-zone water is 3.1 inches, close to the 3.0-inch stress line, while the crop needs 0.7 inch and 0.5 inch of rain is forecast.",
+    "es": "Bombee 1 pulgada esta semana. Quedan 3.1 pulgadas en la zona de raíces, cerca de la línea de estrés de 3.0 pulgadas; el cultivo necesita 0.7 pulgada y se pronostican 0.5 pulgada de lluvia."
+   },
+   "seconds": 7.17,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     29,
+     34
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2022,
+   "week": 3,
+   "facts": {
+    "year": 2022,
+    "week": 3,
+    "weeks_in_season": 19,
+    "week_of": "2022-06-18",
+    "stage": "planting to green-up",
+    "water_left_in": 2.9,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 0.8,
+    "rain_forecast_in": 0.3,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 2.0,
+    "allowance_left_in": 16.0,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. Root-zone water is 2.9 inches, just below the 3.0-inch stress line, while crop need is 0.8 inch and forecast rain is 0.3 inch.",
+    "es": "Bombee 1 pulgada esta semana. Quedan 2.9 pulgadas en la zona radicular, justo por debajo de la línea de estrés de 3.0 pulgadas; el cultivo necesita 0.8 pulgada y se pronostican 0.3 pulgadas de lluvia."
+   },
+   "seconds": 3.42,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     28,
+     35
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2022,
+   "week": 4,
+   "facts": {
+    "year": 2022,
+    "week": 4,
+    "weeks_in_season": 19,
+    "week_of": "2022-06-25",
+    "stage": "planting to green-up",
+    "water_left_in": 3.0,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 0.7,
+    "rain_forecast_in": 0.8,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 3.0,
+    "allowance_left_in": 15.0,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. Root-zone water is at 3 inches, right on the stress line, and the crop needs 0.7 inch. Rain forecast is 0.8 inch.",
+    "es": "Bombee 1 pulgada esta semana. Quedan 3 pulgadas en la zona de raíces, justo en la línea de estrés, y el cultivo necesita 0.7 pulgadas. Se pronostican 0.8 pulgadas de lluvia."
+   },
+   "seconds": 5.58,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     27,
+     31
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2022,
+   "week": 5,
+   "facts": {
+    "year": 2022,
+    "week": 5,
+    "weeks_in_season": 19,
+    "week_of": "2022-07-02",
+    "stage": "planting to green-up",
+    "water_left_in": 3.3,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 0.8,
+    "rain_forecast_in": 0.9,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 4.0,
+    "allowance_left_in": 14.0,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. The root zone has 3.3 inches left, close to the 3.0-inch stress line.",
+    "es": "Bombee 1 pulgada esta semana. La zona de raíces tiene 3.3 pulgadas, cerca de la línea de estrés de 3.0 pulgadas."
+   },
+   "seconds": 4.6,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     18,
+     21
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2022,
+   "week": 6,
+   "facts": {
+    "year": 2022,
+    "week": 6,
+    "weeks_in_season": 19,
+    "week_of": "2022-07-09",
+    "stage": "growing fast",
+    "water_left_in": 3.3,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 1.3,
+    "rain_forecast_in": 0.4,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 5.0,
+    "allowance_left_in": 13.0,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. The root zone has 3.3 inches, close to the 3.0-inch stress line, while the crop needs 1.3 inches and rain is forecast at 0.4 inch.",
+    "es": "Bombee 1 pulgada esta semana. La zona de raíces tiene 3.3 pulgadas, cerca de la línea de estrés de 3.0 pulgadas, mientras el cultivo necesita 1.3 pulgadas y se pronostican 0.4 pulgadas de lluvia."
+   },
+   "seconds": 5.47,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     30,
+     34
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2022,
+   "week": 7,
+   "facts": {
+    "year": 2022,
+    "week": 7,
+    "weeks_in_season": 19,
+    "week_of": "2022-07-16",
+    "stage": "growing fast",
+    "water_left_in": 2.9,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 1.8,
+    "rain_forecast_in": 0.2,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 6.0,
+    "allowance_left_in": 12.0,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. Root-zone water is 2.9 inches, just below the 3-inch stress line, while the fast-growing crop needs 1.8 inches and only 0.2 inch of rain is forecast.",
+    "es": "Bombee 1 pulgada esta semana. Quedan 2.9 pulgadas en la zona de raíces, justo debajo de la línea de estrés de 3 pulgadas; el cultivo en rápido crecimiento necesita 1.8 pulgadas y se pronostican solo 0.2 pulgadas de lluvia."
+   },
+   "seconds": 3.47,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     31,
+     39
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2022,
+   "week": 8,
+   "facts": {
+    "year": 2022,
+    "week": 8,
+    "weeks_in_season": 19,
+    "week_of": "2022-07-23",
+    "stage": "growing fast",
+    "water_left_in": 2.2,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 2.0,
+    "rain_forecast_in": 0.1,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 7.0,
+    "allowance_left_in": 11.0,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. Root-zone water is 2.2 inches, below the 3-inch stress line, while the fast-growing crop needs 2 inches and only 0.1 inch of rain is forecast.",
+    "es": "Bombee 1 pulgada esta semana. Quedan 2.2 pulgadas en la zona de raíces, menos que la línea de estrés de 3 pulgadas; el cultivo en rápido crecimiento necesita 2 pulgadas y se pronostican solo 0.1 pulgadas de lluvia."
+   },
+   "seconds": 3.41,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     30,
+     38
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2022,
+   "week": 9,
+   "facts": {
+    "year": 2022,
+    "week": 9,
+    "weeks_in_season": 19,
+    "week_of": "2022-07-30",
+    "stage": "growing fast",
+    "water_left_in": 1.5,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 2.4,
+    "rain_forecast_in": 0.3,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 8.0,
+    "allowance_left_in": 10.0,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. The root zone has 1.5 inches, below the 3-inch stress line, while this fast-growing crop needs 2.4 inches and only 0.3 inch of rain is forecast.",
+    "es": "Bombee 1 pulgada esta semana. La zona de raíces tiene 1.5 pulgadas, por debajo de la línea de estrés de 3 pulgadas; el cultivo en rápido crecimiento necesita 2.4 pulgadas y solo se pronostican 0.3 pulgadas de lluvia."
+   },
+   "seconds": 2.42,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     31,
+     38
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2022,
+   "week": 10,
+   "facts": {
+    "year": 2022,
+    "week": 10,
+    "weeks_in_season": 19,
+    "week_of": "2022-08-06",
+    "stage": "full canopy, peak water use",
+    "water_left_in": 1.1,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 2.6,
+    "rain_forecast_in": 0.3,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 9.0,
+    "allowance_left_in": 9.0,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. The root zone has 1.1 inches, below the 3.0-inch stress line, while the crop is at peak water use and needs 2.6 inches. Only 0.3 inch of rain is forecast.",
+    "es": "Bombee 1 pulgada esta semana. La zona de raíces tiene 1.1 pulgadas, por debajo de la línea de estrés de 3.0 pulgadas, mientras el cultivo está en uso máximo de agua y necesita 2.6 pulgadas. Se pronostican solo 0.3 pulgadas de lluvia."
+   },
+   "seconds": 5.01,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     35,
+     42
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2022,
+   "week": 11,
+   "facts": {
+    "year": 2022,
+    "week": 11,
+    "weeks_in_season": 19,
+    "week_of": "2022-08-13",
+    "stage": "full canopy, peak water use",
+    "water_left_in": 1.1,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 2.4,
+    "rain_forecast_in": 0.6,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 10.0,
+    "allowance_left_in": 8.0,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. The root zone has 1.1 inches left, below the 3-inch stress line, while cotton is at peak water use. Forecast crop need is 2.4 inches, with 0.6 inch of rain.",
+    "es": "Bombee 1 pulgada esta semana. Quedan 1.1 pulgadas en la zona radicular, por debajo de la línea de estrés de 3 pulgadas, mientras el algodón está en consumo máximo. La necesidad prevista es de 2.4 pulgadas, con 0.6 pulgadas de lluvia."
+   },
+   "seconds": 5.47,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     35,
+     41
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2022,
+   "week": 12,
+   "facts": {
+    "year": 2022,
+    "week": 12,
+    "weeks_in_season": 19,
+    "week_of": "2022-08-20",
+    "stage": "full canopy, peak water use",
+    "water_left_in": 1.7,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 2.3,
+    "rain_forecast_in": 0.2,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 11.0,
+    "allowance_left_in": 7.0,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. The root zone has 1.7 inches, below the 3-inch stress line, while the crop is at peak water use. Forecast rain is only 0.2 inch.",
+    "es": "Bombee 1 pulgada esta semana. La zona de raíces tiene 1.7 pulgadas, por debajo de la línea de estrés de 3 pulgadas, y el cultivo está en su máximo consumo de agua. Solo se pronostican 0.2 pulgadas de lluvia."
+   },
+   "seconds": 3.51,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     30,
+     39
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2022,
+   "week": 13,
+   "facts": {
+    "year": 2022,
+    "week": 13,
+    "weeks_in_season": 19,
+    "week_of": "2022-08-27",
+    "stage": "full canopy, peak water use",
+    "water_left_in": 2.3,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 2.1,
+    "rain_forecast_in": 0.9,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 12.0,
+    "allowance_left_in": 6.0,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. The root zone has 2.3 inches, below the 3-inch stress line, while the crop is at peak water use. The 0.9-inch rain forecast helps but does not cover the 2.1-inch need.",
+    "es": "Bombee 1 pulgada esta semana. La zona radicular tiene 2.3 pulgadas, por debajo de la línea de estrés de 3 pulgadas, mientras el algodón está en máximo consumo de agua. El pronóstico de 0.9 pulgadas de lluvia ayuda, pero no cubre la necesidad de 2.1 pulgadas."
+   },
+   "seconds": 4.1,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     36,
+     46
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2022,
+   "week": 14,
+   "facts": {
+    "year": 2022,
+    "week": 14,
+    "weeks_in_season": 19,
+    "week_of": "2022-09-03",
+    "stage": "full canopy, peak water use",
+    "water_left_in": 2.7,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 2.0,
+    "rain_forecast_in": 0.4,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 13.0,
+    "allowance_left_in": 5.0,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. The root zone has 2.7 inches, below the 3.0-inch stress line, and the crop is at peak water use. Forecast rain is 0.4 inch.",
+    "es": "Bombee 1 pulgada esta semana. La zona de raíces tiene 2.7 pulgadas, menos que la línea de estrés de 3.0 pulgadas, y el cultivo está en uso máximo de agua. Se pronostican 0.4 pulgadas de lluvia."
+   },
+   "seconds": 3.82,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     29,
+     36
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2022,
+   "week": 15,
+   "facts": {
+    "year": 2022,
+    "week": 15,
+    "weeks_in_season": 19,
+    "week_of": "2022-09-10",
+    "stage": "full canopy, peak water use",
+    "water_left_in": 2.6,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 1.8,
+    "rain_forecast_in": 0.7,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 14.0,
+    "allowance_left_in": 4.0,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. The root zone has 2.6 inches, below the 3-inch stress line, while the crop is at peak water use. Forecast rain is 0.7 inch.",
+    "es": "Bombee 1 pulgada esta semana. La zona de raíces tiene 2.6 pulgadas, por debajo de la línea de estrés de 3 pulgadas, y el cultivo está en uso máximo de agua. Se pronostican 0.7 pulgadas de lluvia."
+   },
+   "seconds": 2.64,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     29,
+     37
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2022,
+   "week": 16,
+   "facts": {
+    "year": 2022,
+    "week": 16,
+    "weeks_in_season": 19,
+    "week_of": "2022-09-17",
+    "stage": "late season",
+    "water_left_in": 2.3,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 1.7,
+    "rain_forecast_in": 0.7,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 15.0,
+    "allowance_left_in": 3.0,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. The root zone has 2.3 inches, below the 3-inch stress line; forecast rain is 0.7 inch against 1.7 inches of crop need.",
+    "es": "Bombee 1 pulgada esta semana. La zona radicular tiene 2.3 pulgadas, por debajo de la línea de estrés de 3 pulgadas; se pronostican 0.7 pulgadas de lluvia frente a una necesidad del cultivo de 1.7 pulgadas."
+   },
+   "seconds": 2.82,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     27,
+     36
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2022,
+   "week": 17,
+   "facts": {
+    "year": 2022,
+    "week": 17,
+    "weeks_in_season": 19,
+    "week_of": "2022-09-24",
+    "stage": "late season",
+    "water_left_in": 1.9,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 1.3,
+    "rain_forecast_in": 0.6,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 16.0,
+    "allowance_left_in": 2.0,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. Root-zone water is 1.9 inches, below the 3-inch stress line, and the late-season crop needs 1.3 inches with 0.6 inch of rain forecast.",
+    "es": "Bombee 1 pulgada esta semana. Quedan 1.9 pulgadas en la zona radicular, por debajo de la línea de estrés de 3 pulgadas, y el cultivo al final de temporada necesita 1.3 pulgadas, con 0.6 pulgada de lluvia pronosticada."
+   },
+   "seconds": 3.04,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     28,
+     38
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2022,
+   "week": 18,
+   "facts": {
+    "year": 2022,
+    "week": 18,
+    "weeks_in_season": 19,
+    "week_of": "2022-10-01",
+    "stage": "late season",
+    "water_left_in": 1.8,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 1.1,
+    "rain_forecast_in": 0.6,
+    "pump_this_week_in": 0.0,
+    "pumped_so_far_in": 17.0,
+    "allowance_left_in": 1.0,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 0 inches this week. Root-zone water is 1.8 inches, below the 3-inch stress line, but 0.6 inch of rain is forecast against 1.1 inches of late-season crop need. This leaves the remaining 1-inch season allowance available.",
+    "es": "Bombee 0 pulgadas esta semana. Quedan 1.8 pulgadas en la zona radicular, por debajo de la línea de estrés de 3 pulgadas, pero se pronostican 0.6 pulgadas de lluvia frente a una necesidad de 1.1 pulgadas. Así queda disponible la pulgada restante de la asignación estacional."
+   },
+   "seconds": 6.28,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     37,
+     46
+    ]
+   },
+   "reason_flag": "stressed"
+  },
+  {
+   "year": 2022,
+   "week": 19,
+   "facts": {
+    "year": 2022,
+    "week": 19,
+    "weeks_in_season": 19,
+    "week_of": "2022-10-08",
+    "stage": "late season",
+    "water_left_in": 1.6,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 0.7,
+    "rain_forecast_in": 0.3,
+    "pump_this_week_in": 0.0,
+    "pumped_so_far_in": 17.0,
+    "allowance_left_in": 1.0,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 0 inches this week. Only 1 inch remains in the season’s allowance. The root zone has 1.6 inches, below the 3-inch stress line; forecast need is 0.7 inch, with 0.3 inch of rain forecast.",
+    "es": "Bombee 0 pulgadas esta semana. Solo queda 1 pulgada de la asignación de la temporada. La zona de raíces tiene 1.6 pulgadas, por debajo de la línea de estrés de 3 pulgadas; se necesitan 0.7 pulgadas y se pronostican 0.3 pulgadas de lluvia."
+   },
+   "seconds": 6.61,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     35,
+     43
+    ]
+   },
+   "reason_flag": "stressed"
+  },
+  {
+   "year": 2025,
+   "week": 1,
+   "facts": {
+    "year": 2025,
+    "week": 1,
+    "weeks_in_season": 21,
+    "week_of": "2025-06-02",
+    "stage": "planting to green-up",
+    "water_left_in": 3.4,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 0.7,
+    "rain_forecast_in": 0.6,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 0.0,
+    "allowance_left_in": 18.0,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. Root-zone water is 3.4 inches, just above the 3.0-inch stress line, while the crop needs 0.7 inch and forecast rain is 0.6 inch.",
+    "es": "Bombee 1 pulgada esta semana. Quedan 3.4 pulgadas en la zona de raíces, apenas arriba de la línea de estrés de 3.0 pulgadas; el cultivo necesita 0.7 y se pronostican 0.6 pulgadas de lluvia."
+   },
+   "seconds": 4.63,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     28,
+     34
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2025,
+   "week": 2,
+   "facts": {
+    "year": 2025,
+    "week": 2,
+    "weeks_in_season": 21,
+    "week_of": "2025-06-09",
+    "stage": "planting to green-up",
+    "water_left_in": 7.9,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 0.8,
+    "rain_forecast_in": 0.7,
+    "pump_this_week_in": 0.5,
+    "pumped_so_far_in": 1.0,
+    "allowance_left_in": 17.0,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 0.5 inches this week. The root zone has 7.9 inches, well above the 3.0-inch stress line, and 0.7 inches of rain is forecast.",
+    "es": "Bombee 0.5 pulgadas esta semana. La zona radicular tiene 7.9 pulgadas, muy por encima de la línea de estrés de 3.0 pulgadas, y se pronostican 0.7 pulgadas de lluvia."
+   },
+   "seconds": 4.82,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     24,
+     29
+    ]
+   },
+   "reason_flag": "full"
+  },
+  {
+   "year": 2025,
+   "week": 3,
+   "facts": {
+    "year": 2025,
+    "week": 3,
+    "weeks_in_season": 21,
+    "week_of": "2025-06-16",
+    "stage": "planting to green-up",
+    "water_left_in": 8.5,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 0.8,
+    "rain_forecast_in": 0.3,
+    "pump_this_week_in": 0.0,
+    "pumped_so_far_in": 1.5,
+    "allowance_left_in": 16.5,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 0 inches this week. The root zone has 8.5 inches left, well above the 3-inch stress line, with crop need forecast at 0.8 inch and rain at 0.3 inch.",
+    "es": "Bombee 0 pulgadas esta semana. Quedan 8.5 pulgadas en la zona de raíces, muy por encima de la línea de estrés de 3 pulgadas; la necesidad prevista es 0.8 y la lluvia 0.3 pulgadas."
+   },
+   "seconds": 2.86,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     30,
+     34
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2025,
+   "week": 4,
+   "facts": {
+    "year": 2025,
+    "week": 4,
+    "weeks_in_season": 21,
+    "week_of": "2025-06-23",
+    "stage": "planting to green-up",
+    "water_left_in": 7.6,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 0.8,
+    "rain_forecast_in": 0.5,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 1.5,
+    "allowance_left_in": 16.5,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. The root zone has 7.6 inches, above the 3-inch stress line. The crop needs 0.8 inch, and 0.5 inch of rain is forecast.",
+    "es": "Bombee 1 pulgada esta semana. La zona radicular tiene 7.6 pulgadas, por encima de la línea de estrés de 3 pulgadas. El cultivo necesita 0.8 pulgadas y se pronostican 0.5 pulgadas de lluvia."
+   },
+   "seconds": 6.57,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     28,
+     33
+    ]
+   },
+   "reason_flag": "full"
+  },
+  {
+   "year": 2025,
+   "week": 5,
+   "facts": {
+    "year": 2025,
+    "week": 5,
+    "weeks_in_season": 21,
+    "week_of": "2025-06-30",
+    "stage": "planting to green-up",
+    "water_left_in": 8.1,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 0.8,
+    "rain_forecast_in": 0.9,
+    "pump_this_week_in": 0.0,
+    "pumped_so_far_in": 2.5,
+    "allowance_left_in": 15.5,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 0 inches this week. The root zone has 8.1 inches, well above the 3-inch stress line, and 0.9 inches of rain is forecast against 0.8 inches of crop need.",
+    "es": "Bombee 0 pulgadas esta semana. La zona de raíces tiene 8.1 pulgadas, muy por encima de la línea de estrés de 3 pulgadas, y se pronostican 0.9 pulgadas de lluvia frente a 0.8 pulgadas que necesita el cultivo."
+   },
+   "seconds": 2.65,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     30,
+     38
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2025,
+   "week": 6,
+   "facts": {
+    "year": 2025,
+    "week": 6,
+    "weeks_in_season": 21,
+    "week_of": "2025-07-07",
+    "stage": "growing fast",
+    "water_left_in": 8.3,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 1.2,
+    "rain_forecast_in": 0.3,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 2.5,
+    "allowance_left_in": 15.5,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. The crop is growing fast and needs 1.2 inches, while only 0.3 inch of rain is forecast. Root-zone water is 8.3 inches, above the 3-inch stress line.",
+    "es": "Bombee 1 pulgada esta semana. El algodón está creciendo rápido y necesita 1.2 pulgadas, mientras se pronostican solo 0.3 pulgadas de lluvia. Quedan 8.3 pulgadas en la zona de raíces, arriba de la línea de estrés de 3 pulgadas."
+   },
+   "seconds": 4.4,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     32,
+     39
+    ]
+   },
+   "reason_flag": "full"
+  },
+  {
+   "year": 2025,
+   "week": 7,
+   "facts": {
+    "year": 2025,
+    "week": 7,
+    "weeks_in_season": 21,
+    "week_of": "2025-07-14",
+    "stage": "growing fast",
+    "water_left_in": 8.6,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 1.7,
+    "rain_forecast_in": 0.4,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 3.5,
+    "allowance_left_in": 14.5,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. The crop is growing fast and needs 1.7 inches; 0.4 inch of rain is forecast. The root zone has 8.6 inches, above the 3-inch stress line.",
+    "es": "Bombee 1 pulgada esta semana. El algodón está creciendo rápido y necesita 1.7 pulgadas; se pronostican 0.4 pulgadas de lluvia. La zona de raíces tiene 8.6 pulgadas, arriba de la línea de estrés de 3 pulgadas."
+   },
+   "seconds": 2.75,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     31,
+     36
+    ]
+   },
+   "reason_flag": "full"
+  },
+  {
+   "year": 2025,
+   "week": 8,
+   "facts": {
+    "year": 2025,
+    "week": 8,
+    "weeks_in_season": 21,
+    "week_of": "2025-07-21",
+    "stage": "growing fast",
+    "water_left_in": 8.0,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 1.9,
+    "rain_forecast_in": 0.1,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 4.5,
+    "allowance_left_in": 13.5,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. The root zone has 8 inches, above the 3-inch stress line, while the fast-growing crop needs 1.9 inches and only 0.1 inch of rain is forecast.",
+    "es": "Bombee 1 pulgada esta semana. La zona radicular tiene 8 pulgadas, por encima de la línea de estrés de 3 pulgadas, mientras el cultivo en rápido crecimiento necesita 1.9 pulgadas y se pronostican solo 0.1 pulgadas de lluvia."
+   },
+   "seconds": 3.78,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     31,
+     38
+    ]
+   },
+   "reason_flag": "full"
+  },
+  {
+   "year": 2025,
+   "week": 9,
+   "facts": {
+    "year": 2025,
+    "week": 9,
+    "weeks_in_season": 21,
+    "week_of": "2025-07-28",
+    "stage": "growing fast",
+    "water_left_in": 7.0,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 2.2,
+    "rain_forecast_in": 0.3,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 5.5,
+    "allowance_left_in": 12.5,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. The root zone has 7 inches, well above the 3-inch stress line, while the crop needs 2.2 inches and 0.3 inch of rain is forecast.",
+    "es": "Bombee 1 pulgada esta semana. La zona radicular tiene 7 pulgadas, muy por encima de la línea de estrés de 3 pulgadas; el cultivo necesita 2.2 pulgadas y se pronostican 0.3 pulgadas de lluvia."
+   },
+   "seconds": 4.03,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     30,
+     34
+    ]
+   },
+   "reason_flag": "full"
+  },
+  {
+   "year": 2025,
+   "week": 10,
+   "facts": {
+    "year": 2025,
+    "week": 10,
+    "weeks_in_season": 21,
+    "week_of": "2025-08-04",
+    "stage": "growing fast",
+    "water_left_in": 6.0,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 2.6,
+    "rain_forecast_in": 0.1,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 6.5,
+    "allowance_left_in": 11.5,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. The root zone has 6 inches, above the 3-inch stress line, but the fast-growing crop needs 2.6 inches and only 0.1 inch of rain is forecast.",
+    "es": "Bombee 1 pulgada esta semana. La zona de raíces tiene 6 pulgadas, arriba de la línea de estrés de 3 pulgadas, pero el cultivo en rápido crecimiento necesita 2.6 pulgadas y se pronostican solo 0.1 pulgadas de lluvia."
+   },
+   "seconds": 5.28,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     31,
+     38
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2025,
+   "week": 11,
+   "facts": {
+    "year": 2025,
+    "week": 11,
+    "weeks_in_season": 21,
+    "week_of": "2025-08-11",
+    "stage": "full canopy, peak water use",
+    "water_left_in": 3.9,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 2.5,
+    "rain_forecast_in": 0.7,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 7.5,
+    "allowance_left_in": 10.5,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. The root zone has 3.9 inches, above the 3-inch stress line, but the crop is at peak water use and needs 2.5 inches. Forecast rain is 0.7 inch.",
+    "es": "Bombee 1 pulgada esta semana. La zona de raíces tiene 3.9 pulgadas, por encima de la línea de estrés de 3 pulgadas, pero el cultivo está en máximo consumo y necesita 2.5 pulgadas. Se pronostican 0.7 pulgadas de lluvia."
+   },
+   "seconds": 4.78,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     33,
+     39
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2025,
+   "week": 12,
+   "facts": {
+    "year": 2025,
+    "week": 12,
+    "weeks_in_season": 21,
+    "week_of": "2025-08-18",
+    "stage": "full canopy, peak water use",
+    "water_left_in": 2.9,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 2.3,
+    "rain_forecast_in": 0.4,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 8.5,
+    "allowance_left_in": 9.5,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. The root zone has 2.9 inches, just below the 3.0-inch stress line, while the crop is at peak water use. Rain forecast is 0.4 inch.",
+    "es": "Bombee 1 pulgada esta semana. La zona de raíces tiene 2.9 pulgadas, apenas por debajo de la línea de estrés de 3.0 pulgadas, mientras el cultivo está en su máximo uso de agua. Se pronostican 0.4 pulgadas de lluvia."
+   },
+   "seconds": 3.92,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     30,
+     39
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2025,
+   "week": 13,
+   "facts": {
+    "year": 2025,
+    "week": 13,
+    "weeks_in_season": 21,
+    "week_of": "2025-08-25",
+    "stage": "full canopy, peak water use",
+    "water_left_in": 1.9,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 2.2,
+    "rain_forecast_in": 0.7,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 9.5,
+    "allowance_left_in": 8.5,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. The root zone has 1.9 inches, below the 3-inch stress line, and the crop is at peak water use. Forecast rain is 0.7 inch.",
+    "es": "Bombee 1 pulgada esta semana. La zona de raíces tiene 1.9 pulgadas, menos que la línea de estrés de 3 pulgadas, y el cultivo está en máximo consumo de agua. Se pronostican 0.7 pulgadas de lluvia."
+   },
+   "seconds": 3.63,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     29,
+     36
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2025,
+   "week": 14,
+   "facts": {
+    "year": 2025,
+    "week": 14,
+    "weeks_in_season": 21,
+    "week_of": "2025-09-01",
+    "stage": "full canopy, peak water use",
+    "water_left_in": 2.9,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 2.0,
+    "rain_forecast_in": 0.5,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 10.5,
+    "allowance_left_in": 7.5,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. Root-zone water is 2.9 inches, just below the 3-inch stress line, and the crop is at peak water use. Forecast rain is 0.5 inch.",
+    "es": "Bombee 1 pulgada esta semana. Quedan 2.9 pulgadas en la zona de raíces, justo debajo de la línea de estrés de 3 pulgadas, y el cultivo está en uso máximo de agua. Se pronostican 0.5 pulgadas de lluvia."
+   },
+   "seconds": 3.42,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     29,
+     38
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2025,
+   "week": 15,
+   "facts": {
+    "year": 2025,
+    "week": 15,
+    "weeks_in_season": 21,
+    "week_of": "2025-09-08",
+    "stage": "full canopy, peak water use",
+    "water_left_in": 2.2,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 1.9,
+    "rain_forecast_in": 0.5,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 11.5,
+    "allowance_left_in": 6.5,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. Root-zone water is 2.2 inches, below the 3-inch stress line, and the crop is at peak water use. Forecast rain is 0.5 inch.",
+    "es": "Bombee 1 pulgada esta semana. Quedan 2.2 pulgadas en la zona de raíces, por debajo de la línea de estrés de 3 pulgadas, y el cultivo está en su máximo uso de agua. Se pronostican 0.5 pulgadas de lluvia."
+   },
+   "seconds": 3.4,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     28,
+     39
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2025,
+   "week": 16,
+   "facts": {
+    "year": 2025,
+    "week": 16,
+    "weeks_in_season": 21,
+    "week_of": "2025-09-15",
+    "stage": "full canopy, peak water use",
+    "water_left_in": 2.9,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 1.9,
+    "rain_forecast_in": 0.7,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 12.5,
+    "allowance_left_in": 5.5,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. Root-zone water is 2.9 inches, just below the 3-inch stress line, and the crop is at peak water use. Forecast rain is 0.7 inch.",
+    "es": "Bombee 1 pulgada esta semana. El agua en la zona de raíces está en 2.9 pulgadas, apenas por debajo de la línea de estrés de 3 pulgadas, y el cultivo está en su máximo consumo. Se pronostican 0.7 pulgadas de lluvia."
+   },
+   "seconds": 2.71,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     29,
+     41
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2025,
+   "week": 17,
+   "facts": {
+    "year": 2025,
+    "week": 17,
+    "weeks_in_season": 21,
+    "week_of": "2025-09-22",
+    "stage": "full canopy, peak water use",
+    "water_left_in": 2.1,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 1.7,
+    "rain_forecast_in": 0.8,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 13.5,
+    "allowance_left_in": 4.5,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. The root zone has 2.1 inches, below the 3.0-inch stress line, while the crop is at peak water use. Forecast rain is 0.8 inch.",
+    "es": "Bombee 1 pulgada esta semana. La zona de raíces tiene 2.1 pulgadas, por debajo de la línea de estrés de 3.0 pulgadas, y el cultivo está en su máximo uso de agua. Se pronostican 0.8 pulgadas de lluvia."
+   },
+   "seconds": 3.93,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     29,
+     38
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2025,
+   "week": 18,
+   "facts": {
+    "year": 2025,
+    "week": 18,
+    "weeks_in_season": 21,
+    "week_of": "2025-09-29",
+    "stage": "late season",
+    "water_left_in": 1.8,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 1.5,
+    "rain_forecast_in": 0.5,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 14.5,
+    "allowance_left_in": 3.5,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. The root zone has 1.8 inches left, below the 3-inch stress line; forecast rain is 0.5 inch against 1.5 inches of crop need.",
+    "es": "Bombee 1 pulgada esta semana. Quedan 1.8 pulgadas en la zona radicular, menos que la línea de estrés de 3 pulgadas; se pronostican 0.5 pulgadas de lluvia frente a una necesidad de 1.5 pulgadas."
+   },
+   "seconds": 2.94,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     28,
+     34
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2025,
+   "week": 19,
+   "facts": {
+    "year": 2025,
+    "week": 19,
+    "weeks_in_season": 21,
+    "week_of": "2025-10-06",
+    "stage": "late season",
+    "water_left_in": 1.6,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 1.3,
+    "rain_forecast_in": 0.4,
+    "pump_this_week_in": 1.0,
+    "pumped_so_far_in": 15.5,
+    "allowance_left_in": 2.5,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 1 inch this week. The root zone has 1.6 inches, below the 3-inch stress line. The crop needs 1.3 inches, with 0.4 inch of rain forecast.",
+    "es": "Bombee 1 pulgada esta semana. La zona radicular tiene 1.6 pulgadas, por debajo de la línea de estrés de 3 pulgadas. El cultivo necesita 1.3 pulgadas y se pronostican 0.4 pulgadas de lluvia."
+   },
+   "seconds": 3.52,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     27,
+     33
+    ]
+   },
+   "reason_flag": null
+  },
+  {
+   "year": 2025,
+   "week": 20,
+   "facts": {
+    "year": 2025,
+    "week": 20,
+    "weeks_in_season": 21,
+    "week_of": "2025-10-13",
+    "stage": "late season",
+    "water_left_in": 2.0,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 1.0,
+    "rain_forecast_in": 0.3,
+    "pump_this_week_in": 0.0,
+    "pumped_so_far_in": 16.5,
+    "allowance_left_in": 1.5,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 0 inches this week. The root zone has 2 inches, below the 3-inch stress line, but the late-season plan leaves the remaining 1.5 inches of allowance available.",
+    "es": "Bombee 0 pulgadas esta semana. La zona de raíces tiene 2 pulgadas, por debajo de la línea de estrés de 3 pulgadas, pero el plan de fin de temporada deja disponibles las 1.5 pulgadas restantes de la asignación."
+   },
+   "seconds": 4.27,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     28,
+     38
+    ]
+   },
+   "reason_flag": "stressed"
+  },
+  {
+   "year": 2025,
+   "week": 21,
+   "facts": {
+    "year": 2025,
+    "week": 21,
+    "weeks_in_season": 21,
+    "week_of": "2025-10-20",
+    "stage": "late season",
+    "water_left_in": 1.5,
+    "stress_line_in": 3.0,
+    "crop_need_forecast_in": 0.6,
+    "rain_forecast_in": 0.4,
+    "pump_this_week_in": 0.0,
+    "pumped_so_far_in": 16.5,
+    "allowance_left_in": 1.5,
+    "allowance_in": 18
+   },
+   "note": {
+    "en": "Pump 0 inches this week. Although root-zone water is 1.5, below the 3.0 stress line, late-season need is 0.6 and forecast rain is 0.4. This leaves the remaining 1.5-inch allowance available.",
+    "es": "Bombee 0 pulgadas esta semana. Aunque quedan 1.5 en la zona de raíces, por debajo de la línea de estrés de 3.0, la necesidad al final de temporada es 0.6 y se pronostican 0.4 de lluvia. Así quedan disponibles las 1.5 pulgadas restantes."
+   },
+   "seconds": 5.25,
+   "check": {
+    "ok": true,
+    "issues": [],
+    "unknown_en": [],
+    "unknown_es": [],
+    "words": [
+     31,
+     43
+    ]
+   },
+   "reason_flag": "stressed"
+  }
+ ]
+}

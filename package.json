@@ -50,6 +50,7 @@
     "prepare:forecast": "node scripts/venv-python.mjs notebooks/demand-forecasting/scripts/prepare_app_artifacts.py",
     "prepare:recommendations": "node scripts/venv-python.mjs notebooks/product-recommendations/scripts/prepare_app_artifacts.py",
     "sync:promo-media": "node scripts/sync-promo-studio-media.mjs",
+    "sync:agriculture-labs": "node scripts/sync-agriculture-labs.mjs",
     "build": "npm run build -w @applied-ai-studio/contracts && npm run build -w @applied-ai-studio/catalog-api && npm run build -w @applied-ai-studio/agent-api && npm run build:orders && npm run build:fraud && npm run build:pneumonia && npm run build:credit && npm run build:complaints && npm run build:pdm && npm run build:procedures && npm run build:forecast && npm run build:recommendations && npm run build:media && npm run build:design && npm run build -w @applied-ai-studio/web",
     "build:orders": "node scripts/venv-python.mjs -m compileall -q services/order-api/app services/order-api/migrations",
     "build:fraud": "node scripts/venv-python.mjs -m compileall -q services/fraud-api/app",

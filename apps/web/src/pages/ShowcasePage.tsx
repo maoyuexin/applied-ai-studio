@@ -101,9 +101,17 @@ export default function ShowcasePage() {
                 ? "/promo-studio"
               : item.id === "public-city-operations"
                 ? "/city-operations"
+              : item.id === "agriculture-crop-map-lab"
+                ? "/crop-map"
+              : item.id === "agriculture-water-desk-lab"
+                ? "/water-desk"
+              : item.id === "agriculture-spray-desk-lab"
+                ? "/spray-desk"
+              : item.id === "agriculture-water-operations"
+                ? "/water-operations"
               : `/demo?case=${encodeURIComponent(item.id)}`;
             const retailSimulator = item.id === "retail-demand-forecasting-lab" || item.id === "retail-product-recommendations-lab";
-            const browserDemo = retailSimulator || ["transportation-warehouse-robot-lab", "transportation-traffic-signal-lab", "transportation-ride-hail-lab", "media-promo-studio-lab", "public-city-operations"].includes(item.id);
+            const browserDemo = retailSimulator || ["transportation-warehouse-robot-lab", "transportation-traffic-signal-lab", "transportation-ride-hail-lab", "media-promo-studio-lab", "public-city-operations", "agriculture-crop-map-lab", "agriculture-water-desk-lab", "agriculture-spray-desk-lab", "agriculture-water-operations"].includes(item.id);
             return (
               <article key={item.id} className={`use-case-card accent-${item.accent}`}>
                 <div className="use-case-card-main">

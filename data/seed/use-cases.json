@@ -1580,95 +1580,245 @@
     "source": "public-synthetic"
   },
   {
-    "id": "agriculture-crop-monitoring",
-    "title": "Crop Stress Monitoring Assistant",
+    "id": "agriculture-crop-map-lab",
+    "title": "Crop Map from Space",
     "industry": "agriculture",
     "industryLabel": "Agriculture & Sustainability",
-    "icon": "sprout",
+    "icon": "satellite",
     "accent": "amber",
-    "summary": "Combine field observations, weather, and aerial imagery to prioritize areas for agronomist inspection and intervention planning.",
-    "problem": "Large growing areas make it difficult to identify emerging water, pest, nutrient, or disease stress early enough for targeted action.",
+    "summary": "Classify every 40-metre square of a 20 km box of cotton country east of Lubbock by its season of satellite greenness, compare the model's 2025 map with USDA's, and decide when the map is good enough to publish.",
+    "problem": "Gins, buyers, insurers and water districts need to know what is planted where long before harvest, but USDA's crop map arrives months after the season ends and is itself a model's output.",
     "outcomes": [
-      "Earlier field inspection",
-      "More targeted intervention",
-      "Reduced unnecessary treatment"
+      "A square's season of greenness is its fingerprint",
+      "Right on cotton, wrong on the cotton number: 98% found, 47% too much area in 2025",
+      "Publish date is a people decision, with a field sample"
     ],
     "capabilities": [
-      "Remote-sensing analysis",
-      "Risk classification",
-      "Field prioritization"
+      "Satellite time series (Sentinel-2)",
+      "Supervised classification (gradient boosting)",
+      "Leave-one-year-out testing"
     ],
     "patterns": [
-      "Multimodal monitoring",
-      "Agronomist validation",
-      "Economic and environmental tradeoffs"
+      "Labels are another model's output",
+      "Early vs accurate as a trade-off",
+      "Analyst and field sample sign off"
     ],
-    "workloadType": "vision-analysis",
-    "dataReadiness": "medium",
+    "workloadType": "decision-support",
+    "dataReadiness": "high",
     "riskLevel": "medium",
     "maturity": "showcase",
     "architecture": [
-      "Imagery and sensors",
-      "Stress detection",
-      "Weather context",
-      "Agronomist field app"
+      "Sentinel-2 L2A from Microsoft Planetary Computer, 2022–2025",
+      "USDA Cropland Data Layer as labels",
+      "Monthly median greenness per square, nine numbers",
+      "Gradient boosting vs a nearest-typical-curve rule",
+      "Five-stage notebook reproduces every number"
     ],
     "workflow": {
       "nodes": [
-        {
-          "id": "observations",
-          "label": "Imagery and field signals",
-          "kind": "input"
-        },
-        {
-          "id": "detect",
-          "label": "Detect stress candidates",
-          "kind": "ai"
-        },
-        {
-          "id": "prioritize",
-          "label": "Prioritize inspection",
-          "kind": "process"
-        },
-        {
-          "id": "agronomist",
-          "label": "Agronomist validates",
-          "kind": "human"
-        },
-        {
-          "id": "plan",
-          "label": "Intervention plan",
-          "kind": "output"
-        }
+        {"id": "passes", "label": "Satellite passes", "kind": "input"},
+        {"id": "greenness", "label": "Monthly greenness per square", "kind": "process"},
+        {"id": "classifier", "label": "Crop classifier", "kind": "ai"},
+        {"id": "compare", "label": "Compare with USDA's map", "kind": "process"},
+        {"id": "analyst", "label": "Analyst and field sample", "kind": "human"},
+        {"id": "map", "label": "Published crop map", "kind": "output"}
       ],
       "edges": [
-        {
-          "from": "observations",
-          "to": "detect",
-          "label": "analyze"
-        },
-        {
-          "from": "detect",
-          "to": "prioritize",
-          "label": "risk"
-        },
-        {
-          "from": "prioritize",
-          "to": "agronomist",
-          "label": "inspect"
-        },
-        {
-          "from": "agronomist",
-          "to": "plan",
-          "label": "decide"
-        }
+        {"from": "passes", "to": "greenness", "label": "115 passes, clouds masked"},
+        {"from": "greenness", "to": "classifier", "label": "nine numbers per square"},
+        {"from": "classifier", "to": "compare", "label": "map of 2025"},
+        {"from": "compare", "to": "analyst", "label": "accuracy, area error"},
+        {"from": "analyst", "to": "map", "label": "sign-off"}
       ]
     },
     "demoPrompts": [
-      "What can imagery suggest but not prove?",
-      "Which business and sustainability metrics should be paired?"
+      "Why does a model trained on 2022–2024 paint sorghum as cotton in 2025?",
+      "When is the map good enough to publish, and who carries the loss if it is wrong?"
     ],
-    "source": "public-synthetic"
+    "demoStatus": "available",
+    "source": "public-benchmark"
+  },
+  {
+    "id": "agriculture-water-desk-lab",
+    "title": "Water Desk: Irrigate This Week?",
+    "industry": "agriculture",
+    "industryLabel": "Agriculture & Sustainability",
+    "icon": "droplets",
+    "accent": "teal",
+    "summary": "Run one real center pivot through the 2022 drought or the 2025 season week by week, pump 0, ½ or 1 inch under the 18-inch limit, then compare your plan with two rules of thumb, an optimizer, and a GenAI note to the farmer whose numbers code checks.",
+    "problem": "Over the Ogallala Aquifer the water budget is set by rule and the well cannot keep up at peak, so every inch pumped is a money, water and risk decision made without knowing next week's weather.",
+    "outcomes": [
+      "Having water beats planning it: $323 to $537 per acre in 2022",
+      "An optimizer is only as good as its forecast",
+      "Code checks the numbers; a person reads the reason"
+    ],
+    "capabilities": [
+      "Crop water model (FAO-56)",
+      "Optimization (dynamic programming)",
+      "GenAI drafting with number checks"
+    ],
+    "patterns": [
+      "Soil bucket with a stress line",
+      "Typical-weather vs perfect forecast",
+      "Draft and sign (human sign-off)"
+    ],
+    "workloadType": "decision-support",
+    "dataReadiness": "high",
+    "riskLevel": "medium",
+    "maturity": "showcase",
+    "architecture": [
+      "gridMET daily weather 2015–2025 at the field, NRCS soil water",
+      "Crop stage from the pivot's satellite greenness",
+      "Weekly soil-water bucket in the browser, matched to Python on 212 seasons",
+      "Dynamic-programming plan re-run every Monday",
+      "40 recorded farmer notes, every number checked"
+    ],
+    "workflow": {
+      "nodes": [
+        {"id": "weather", "label": "Weather and satellite greenness", "kind": "input"},
+        {"id": "need", "label": "Crop water need this week", "kind": "ai"},
+        {"id": "bucket", "label": "Soil bucket", "kind": "process"},
+        {"id": "plan", "label": "Optimizer plan", "kind": "ai"},
+        {"id": "note", "label": "Farmer note, EN and ES", "kind": "ai"},
+        {"id": "farmer", "label": "Farmer decides", "kind": "human"},
+        {"id": "pump", "label": "Pump this week", "kind": "system"}
+      ],
+      "edges": [
+        {"from": "weather", "to": "need", "label": "reference ET, crop stage"},
+        {"from": "need", "to": "bucket", "label": "inches used"},
+        {"from": "bucket", "to": "plan", "label": "water left, allowance left"},
+        {"from": "plan", "to": "note", "label": "this week's facts"},
+        {"from": "note", "to": "farmer", "label": "note + number checks"},
+        {"from": "farmer", "to": "pump", "label": "0, ½ or 1 inch"}
+      ]
+    },
+    "demoPrompts": [
+      "When did you start pumping, and why?",
+      "What is a better forecast worth per acre?"
+    ],
+    "demoStatus": "available",
+    "source": "public-benchmark"
+  },
+  {
+    "id": "agriculture-spray-desk-lab",
+    "title": "Spray Desk: Can the Crew Spray Now?",
+    "industry": "agriculture",
+    "industryLabel": "Agriculture & Sustainability",
+    "icon": "spray-can",
+    "accent": "orange",
+    "summary": "An agent reads two real pesticide labels, checks real hourly Lubbock weather and the crop map next door, and recommends GO, WAIT, CHECK or NO-GO for eight field-days with a crew card in English and Spanish. The licensed applicator decides.",
+    "problem": "The label is the law: wind limits, temperature inversions, drift toward a neighbor's cotton, rain, worker re-entry and bloom stage all apply at once, and a wrong reading means an unsafe field.",
+    "outcomes": [
+      "51 of 51 label rules found, 61 of 61 quotes word for word",
+      "16 of 16 agent decisions match the rule check in code",
+      "Right answer, wrong step: read the trace"
+    ],
+    "capabilities": [
+      "GenAI label reading with quotes",
+      "Rules in code",
+      "Agent with five tools (recorded runs)"
+    ],
+    "patterns": [
+      "Code applies the safety rule, not the model",
+      "Gather, check, recommend, ask",
+      "Level 2: draft and ask"
+    ],
+    "workloadType": "decision-support",
+    "dataReadiness": "high",
+    "riskLevel": "high",
+    "maturity": "showcase",
+    "architecture": [
+      "EPA labels: Enlist One and Liberty 280 SL",
+      "Hourly ASOS wind, gusts and rain, Lubbock airport",
+      "Neighbors from the Crop Map model",
+      "17-rule checker in code",
+      "gpt-5.6-sol agent, 16 recorded runs replayed"
+    ],
+    "workflow": {
+      "nodes": [
+        {"id": "request", "label": "Crew asks: field, product, time", "kind": "input"},
+        {"id": "label", "label": "Label rules with quotes", "kind": "ai"},
+        {"id": "weather", "label": "Hourly weather and neighbors", "kind": "input"},
+        {"id": "check", "label": "Rule check in code", "kind": "process"},
+        {"id": "agent", "label": "Agent recommends", "kind": "ai"},
+        {"id": "applicator", "label": "Licensed applicator decides", "kind": "human"},
+        {"id": "card", "label": "Crew card, EN and ES", "kind": "output"}
+      ],
+      "edges": [
+        {"from": "request", "to": "agent", "label": "the job"},
+        {"from": "label", "to": "check", "label": "rules"},
+        {"from": "weather", "to": "check", "label": "wind, rain, crops next door"},
+        {"from": "check", "to": "agent", "label": "GO, WAIT, CHECK or NO-GO per hour"},
+        {"from": "agent", "to": "applicator", "label": "recommendation with reasons"},
+        {"from": "applicator", "to": "card", "label": "approved"}
+      ]
+    },
+    "demoPrompts": [
+      "Why CHECK and not GO when the wind is within limits?",
+      "What can the agent not do?"
+    ],
+    "demoStatus": "available",
+    "source": "public-benchmark"
+  },
+  {
+    "id": "agriculture-water-operations",
+    "title": "Pivot Water Operations Desk",
+    "industry": "agriculture",
+    "industryLabel": "Agriculture & Sustainability",
+    "icon": "tractor",
+    "accent": "teal",
+    "summary": "Run one real center pivot through a recorded season on a weekly clock: the soil bucket, the optimizer's plan, and the AI-written note to the farmer, in English and Spanish, that a named person must sign before it goes out.",
+    "problem": "An optimizer can plan the week and a language model can explain it, but the farmer reads one note on a phone, and every number and reason in it has to be right before anyone acts on it.",
+    "outcomes": [
+      "Every note checked by code before it reaches the desk: 40 of 40 pass",
+      "Weeks where the reason needs a person: 10 of 40, flagged on the clock",
+      "A signed record for every week of the season"
+    ],
+    "capabilities": [
+      "Optimization (dynamic programming)",
+      "GenAI drafting with number checks",
+      "Draft and sign (human sign-off)"
+    ],
+    "patterns": [
+      "Replay clock over a recorded season",
+      "Code checks the numbers, a person checks the reason",
+      "Draft and sign (human sign-off)"
+    ],
+    "workloadType": "decision-support",
+    "dataReadiness": "high",
+    "riskLevel": "medium",
+    "maturity": "prototype",
+    "architecture": [
+      "Season replay from the Water Desk facts (gridMET, NRCS, FAO-56, AgriLife)",
+      "Optimizer plan re-run every Monday",
+      "40 recorded gpt-5.6-sol notes with number checks",
+      "Sign-off desk and record in the browser"
+    ],
+    "workflow": {
+      "nodes": [
+        {"id": "clock", "label": "Season clock, one week at a time", "kind": "input"},
+        {"id": "bucket", "label": "Soil bucket and crop need", "kind": "process"},
+        {"id": "plan", "label": "Optimizer: pump this week", "kind": "ai"},
+        {"id": "note", "label": "Farmer note, EN and ES", "kind": "ai"},
+        {"id": "checks", "label": "Number checks in code", "kind": "process"},
+        {"id": "signer", "label": "Named person signs", "kind": "human"},
+        {"id": "record", "label": "Signed note and record", "kind": "output"}
+      ],
+      "edges": [
+        {"from": "clock", "to": "bucket", "label": "this week's weather"},
+        {"from": "bucket", "to": "plan", "label": "water left, allowance left"},
+        {"from": "plan", "to": "note", "label": "facts table"},
+        {"from": "note", "to": "checks", "label": "every number"},
+        {"from": "checks", "to": "signer", "label": "pass, or flagged to read the reason"},
+        {"from": "signer", "to": "record", "label": "approve, edit or hold"}
+      ]
+    },
+    "demoPrompts": [
+      "Which weeks did code flag, and was the note's reason right?",
+      "What would you need to see before the note goes out without a person?"
+    ],
+    "demoStatus": "available",
+    "source": "public-benchmark"
   },
   {
     "id": "blockchain-provenance-review",

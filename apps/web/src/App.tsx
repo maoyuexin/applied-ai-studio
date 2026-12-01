@@ -4,6 +4,8 @@ import { navigate, useLocationSnapshot } from "./router";
 
 const AskStudioPage = lazy(() => import("./pages/AskStudioPage"));
 const AgentWorkflowsPage = lazy(() => import("./pages/AgentWorkflowsPage"));
+const AgricultureLabPage = lazy(() => import("./pages/AgricultureLabPage"));
+const WaterOperationsPage = lazy(() => import("./pages/WaterOperationsPage"));
 const CityOperationsPage = lazy(() => import("./pages/CityOperationsPage"));
 const ComplaintsPage = lazy(() => import("./pages/ComplaintsPage"));
 const CreditPage = lazy(() => import("./pages/CreditPage"));
@@ -33,11 +35,14 @@ const load = (page: React.ReactNode) => (
 export default function App() {
   const location = useLocationSnapshot();
   const pathname = location.split("?", 1)[0];
-  const validPath = ["/workflow", "/demo", "/showcase", "/fit", "/ask", "/agent-workflows", "/online-order", "/fraud", "/pneumonia", "/credit", "/complaints", "/maintenance", "/maintenance-simulator", "/procedures", "/forecast", "/recommendations", "/forecast-simulator", "/recommendations-simulator", "/forecast-reference", "/recommendations-reference", "/warehouse-robot", "/traffic-signal", "/ride-hail", "/promo-studio", "/city-operations"].includes(pathname) || pathname === "/design-studio" || pathname.startsWith("/design-studio/");
+  const validPath = ["/workflow", "/demo", "/showcase", "/fit", "/ask", "/agent-workflows", "/online-order", "/fraud", "/pneumonia", "/credit", "/complaints", "/maintenance", "/maintenance-simulator", "/procedures", "/forecast", "/recommendations", "/forecast-simulator", "/recommendations-simulator", "/forecast-reference", "/recommendations-reference", "/warehouse-robot", "/traffic-signal", "/ride-hail", "/promo-studio", "/city-operations", "/crop-map", "/water-desk", "/spray-desk", "/water-operations"].includes(pathname) || pathname === "/design-studio" || pathname.startsWith("/design-studio/");
   const designStudio = pathname === "/design-studio" || pathname.startsWith("/design-studio/");
   const transportationLab = pathname === "/warehouse-robot" ? "warehouse-robot"
     : pathname === "/traffic-signal" ? "traffic-signal"
     : pathname === "/ride-hail" ? "ride-hail" : null;
+  const agricultureLab = pathname === "/crop-map" ? "crop-map"
+    : pathname === "/water-desk" ? "water-desk"
+    : pathname === "/spray-desk" ? "spray-desk" : null;
 
   useEffect(() => {
     if (!validPath) navigate("/showcase", { replace: true });
@@ -71,6 +76,10 @@ export default function App() {
       ? <RetailDemoPage key="recommendations" kind="recommendations" />
     : transportationLab
       ? <TransportationLabPage key={transportationLab} lab={transportationLab} />
+    : agricultureLab
+      ? <AgricultureLabPage key={agricultureLab} lab={agricultureLab} />
+    : pathname === "/water-operations"
+      ? <WaterOperationsPage />
     : pathname === "/promo-studio"
       ? <PromoStudioPage />
     : pathname === "/city-operations"
@@ -92,7 +101,7 @@ export default function App() {
       : pathname === "/ask"
         ? <AskStudioPage />
         : <ShowcasePage />;
-  const navigationPath = pathname === "/workflow" || pathname === "/demo" || pathname === "/online-order" || pathname === "/fraud" || pathname === "/pneumonia" || pathname === "/credit" || pathname === "/complaints" || pathname === "/maintenance" || pathname === "/procedures" || pathname === "/forecast" || pathname === "/recommendations" || pathname === "/forecast-reference" || pathname === "/recommendations-reference" || pathname === "/promo-studio" || pathname === "/city-operations" || transportationLab ? "/showcase" : designStudio ? "/design-studio" : pathname;
+  const navigationPath = pathname === "/workflow" || pathname === "/demo" || pathname === "/online-order" || pathname === "/fraud" || pathname === "/pneumonia" || pathname === "/credit" || pathname === "/complaints" || pathname === "/maintenance" || pathname === "/procedures" || pathname === "/forecast" || pathname === "/recommendations" || pathname === "/forecast-reference" || pathname === "/recommendations-reference" || pathname === "/promo-studio" || pathname === "/city-operations" || pathname === "/water-operations" || transportationLab || agricultureLab ? "/showcase" : designStudio ? "/design-studio" : pathname;
 
   return (
     <AppShell pathname={validPath ? navigationPath : "/showcase"}>

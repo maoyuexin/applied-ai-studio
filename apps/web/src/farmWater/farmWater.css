@@ -1,0 +1,76 @@
+/* Pivot Water Operations desk. Builds on the City Operations classes (co-*) and adds the farm-specific pieces. */
+.fw-page .co-head p { max-width: 70ch; }
+.fw-season-note { margin: 0 0 14px; color: var(--text-secondary); font-size: var(--co-small, 13px); }
+
+.fw-main { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 14px; margin-bottom: 14px; }
+.fw-side { display: grid; gap: 14px; align-content: start; }
+.fw-week { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; }
+.fw-week dl { display: grid; grid-template-columns: auto auto; gap: 6px 14px; margin: 0; font-size: var(--co-body, 14px); }
+.fw-week dt { color: var(--text-muted); }
+.fw-week dd { margin: 0; font-family: var(--font-mono); color: var(--text); text-align: right; }
+.fw-week dd.is-stressed { color: var(--red); }
+.fw-week dd.is-plan { color: var(--orange); font-weight: 700; }
+
+.fw-chart-title { fill: var(--text-secondary); font-size: 12px; }
+.fw-water { fill: none; stroke: var(--teal); stroke-width: 3; stroke-linejoin: round; }
+.fw-stress-line { fill: none; stroke: var(--red); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.fw-stress-fill { fill: var(--red); opacity: 0.1; }
+.fw-stress-label { fill: var(--red); font-size: 12px; }
+.fw-stage { stroke: var(--border-strong); stroke-dasharray: 4 4; }
+.fw-rain { fill: #5aa9e6; }
+.fw-pump { fill: var(--orange); opacity: 0.85; }
+.fw-key-water { background: var(--teal); }
+.fw-key-stress { background: var(--red); }
+.fw-key-rain { background: #5aa9e6; }
+.fw-key-pump { background: var(--orange); }
+
+.fw-bucket-wall { fill: var(--bg); stroke: var(--border-strong); stroke-width: 2; }
+.fw-bucket-water { fill: var(--teal); opacity: 0.85; }
+.fw-bucket-water.is-stressed { fill: var(--red); }
+.fw-bucket-text { fill: #111318; font-size: 14px; font-weight: 800; }
+
+.fw-ledgers { width: 100%; border-collapse: collapse; font-size: var(--co-small, 13px); }
+.fw-ledgers th, .fw-ledgers td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+.fw-ledgers th:first-child, .fw-ledgers td:first-child { text-align: left; white-space: normal; }
+.fw-ledgers td { font-family: var(--font-mono); }
+.fw-ledgers tr.is-plan td { color: var(--orange); font-weight: 700; }
+.fw-ledgers tr.is-perfect td { color: var(--text-muted); }
+.fw-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.fw-three > div { padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+.fw-three span { display: block; color: var(--text-muted); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+.fw-three strong { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 18px; }
+.fw-three small { display: block; color: var(--text-secondary); font-size: 12px; }
+.fw-three .is-money strong { color: var(--green); }
+.fw-three .is-water strong { color: var(--teal); }
+.fw-three .is-risk strong { color: var(--red); }
+
+.fw-status { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid var(--border-strong); color: var(--text-secondary); }
+.fw-status.is-awaiting { color: var(--amber); border-color: var(--amber); }
+.fw-status.is-read { color: var(--orange); border-color: var(--orange); }
+.fw-status.is-approve, .fw-status.is-edit { color: var(--green); border-color: var(--green); }
+.fw-status.is-hold { color: var(--red); border-color: var(--red); }
+
+.fw-facts-table caption { text-align: left; padding-bottom: 6px; }
+.fw-facts-table tr.is-new td { color: var(--orange); font-weight: 700; }
+.fw-bubble.is-es .co-message-text { border-left: 3px solid var(--amber); padding-left: 10px; }
+.fw-mark { padding: 0 3px; border-radius: 3px; background: transparent; font-weight: 700; }
+.fw-mark.is-ok { color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+.fw-mark.is-bad { color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+.fw-reason { margin: 12px 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+.fw-reason.is-flagged { border-color: var(--orange); }
+.fw-reason p { margin: 6px 0 0; }
+.fw-signoff.is-hold { border-color: var(--red); }
+.fw-field { display: grid; gap: 6px; margin-bottom: 8px; }
+.fw-field label { color: var(--text-secondary); font-size: var(--co-small, 13px); }
+.fw-sign input { width: 100%; }
+
+.fw-record-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.fw-record-foot { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 10px 0 0; color: var(--text-secondary); font-size: var(--co-small, 13px); }
+
+@media (max-width: 900px) {
+  .fw-main { grid-template-columns: 1fr; }
+  .fw-three { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .fw-week { grid-template-columns: 1fr; }
+}
